@@ -29,6 +29,12 @@ else()
     set(SWARANA_FORMATS VST3 Standalone)
 endif()
 
+if(DEFINED ENV{CI})
+    set(SWARANA_COPY FALSE)
+else()
+    set(SWARANA_COPY TRUE)
+endif()
+
 juce_add_plugin(Tanpura
     COMPANY_NAME "Sanjay Ramakrishnan"
     PRODUCT_NAME "Swarana"
@@ -43,7 +49,7 @@ juce_add_plugin(Tanpura
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    COPY_PLUGIN_AFTER_BUILD ${SWARANA_COPY}
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
     VST3_CATEGORIES Instrument Synth)
 
