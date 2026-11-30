@@ -4,6 +4,17 @@ A sampled and physically modelled **tanpura** plugin for Hindustani and Carnatic
 
 Formats: **AU, VST3 and Standalone** (macOS 10.13+, universal Intel and Apple silicon) and **VST3 and Standalone** (Windows 10/11, x64).
 
+## Screenshots
+![Swarana main page](docs/screenshots/main.png)
+
+| Tuning presets (Hindustani) | Tuning presets (Carnatic) |
+|---|---|
+| ![Hindustani presets](docs/screenshots/presets-hindustani.png) | ![Carnatic presets](docs/screenshots/presets-carnatic.png) |
+
+| Advanced settings | Advanced settings (scrolled) |
+|---|---|
+| ![Advanced settings](docs/screenshots/advanced-1.png) | ![Advanced settings, scrolled](docs/screenshots/advanced-2.png) |
+
 ## Download
 Installers are on the [Releases](../../releases) page. This repository holds the source only.
 
