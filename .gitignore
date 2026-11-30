@@ -1,0 +1,23 @@
+# build output and installers (installers go on GitHub Releases, not in the repo)
+build/
+dist/
+cmake-build-*/
+*.pkg
+*.exe
+*.dmg
+*.zip
+
+# local backups / scratch
+_backup*/
+*.bak
+*.orig
+
+# raw sample recordings stay out of the repo (only the encoded bank is committed)
+Swarana Tanpura Samples/
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.xcuserstate
+xcuserdata/

@@ -1,0 +1,27 @@
+name: build-installers
+on:
+  push: { tags: ['v*'] }
+  workflow_dispatch:
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_BUILD_TYPE=Release -DCOPY_PLUGIN_AFTER_BUILD=OFF
+      - run: cmake --build build --config Release --target Tanpura_AU Tanpura_VST3 Tanpura_Standalone -j8
+      - run: ./scripts/make_installer_mac.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: Swarana-macOS-installer, path: dist/*.pkg }
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCOPY_PLUGIN_AFTER_BUILD=OFF
+      - run: cmake --build build --config Release --target Tanpura_VST3 Tanpura_Standalone -j 4
+      - run: choco install innosetup -y --no-progress
+      - shell: pwsh
+        run: |
+          $v = (Get-Content VERSION).Trim()
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" "/DArtefacts=$PWD\build\Tanpura_artefacts\Release" installer\Swarana.iss
+      - uses: actions/upload-artifact@v4
+        with: { name: Swarana-Windows-installer, path: dist/*.exe }
