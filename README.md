@@ -31,7 +31,6 @@ Swarana is not code-signed (signing certificates cost money, and this is a free,
 2. When "Windows protected your PC" (SmartScreen) appears, click **More info**, then **Run anyway**.
 3. If your browser blocks the download, choose **Keep** from its download menu.
 
-After installing, rescan plugins in your DAW. The AU identifies as `aumu Tanp Sanj` (check with `auval -v aumu Tanp Sanj`).
 
 ## What it does
 * Up to 6 strings. Each string: swara (Sa ... Ni, komal/teevra, or Off) x octave (Ati-Mandra, Mandra, Madhya, Tara) + fine cents + level.
