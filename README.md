@@ -31,6 +31,7 @@ Swarana is not code-signed (signing certificates cost money, and this is a free,
 2. When "Windows protected your PC" (SmartScreen) appears, click **More info**, then **Run anyway**.
 3. If your browser blocks the download, choose **Keep** from its download menu.
 
+After installing, rescan plugins in your DAW. The AU identifies as `aumu Tanp Sanj` (check with `auval -v aumu Tanp Sanj`).
 
 ## What it does
 * Up to 6 strings. Each string: swara (Sa ... Ni, komal/teevra, or Off) x octave (Ati-Mandra, Mandra, Madhya, Tara) + fine cents + level.
@@ -44,10 +45,12 @@ Swarana is not code-signed (signing certificates cost money, and this is a free,
 * Front panel: Pitch (Sa note), Volume, Tanpura Mode (Deep / Classic / Bright), Tonic read-out (Sa Hz + string pitches), stereo L/R meter in the top-left corner and a gear icon (opens the Advanced page) in the top-right (octave and all other controls on the Advanced page). "Advanced" shows everything.
 
 ## Layout
+```
 Source/TanpuraEngine.h   JUCE-free DSP engine (waveguide strings, jivari, scheduler, tuning tables)
 Source/Plugin*.{h,cpp}   processor + Advanced panel;  Source/Swarana*  front panel
 Tests/                   render_test (offline WAVs), processor_test (headless wiring/MIDI checks), sample_test
 Assets/                  artwork, icons and the encoded sample bank (swarana_bank.bin)
+```
 
 ## Build from source
 Requires CMake 3.22+ and Xcode (macOS) or Visual Studio 2022 (Windows). JUCE 8.0.4 is fetched automatically.
