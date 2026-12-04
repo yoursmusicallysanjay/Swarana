@@ -4,6 +4,9 @@ A sampled and physically modelled **tanpura** plugin for Hindustani and Carnatic
 
 Formats: **AU, VST3 and Standalone** (macOS 10.13+, universal Intel and Apple silicon) and **VST3 and Standalone** (Windows 10/11, x64).
 
+## Demo
+[![Swarana demo video](https://img.youtube.com/vi/B_8ueJcOWdw/maxresdefault.jpg)](https://youtu.be/B_8ueJcOWdw)
+
 ## Screenshots
 ![Swarana main page](docs/screenshots/main.png)
 
